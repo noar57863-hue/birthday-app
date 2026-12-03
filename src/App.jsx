@@ -1,9 +1,11 @@
+import { useI18nContext } from './context/I18nContext';
 import ChooseLanguage from './components/ChooseLanguage';
 import BirthDate from './components/BirthDate';
 import GreetingsList from './components/GreetingsList';
 
 export default function App() {
-  const birthDate = new Date(2015, 10, 20); // 20/11/2015 (חודשים ב-JS מתחילים מ-0)
+  const { language } = useI18nContext();
+  const birthDate = new Date(2015, 10, 20);
 
   const greetings = [
     'יום הולדת שמח! המון בריאות, שמחה והצלחה בכל מעשה ידיך.',
@@ -15,7 +17,7 @@ export default function App() {
     minHeight: '100vh',
     background: 'linear-gradient(135deg, #f2fbfb 0%, #fff6f4 100%)',
     padding: '36px 20px',
-    direction: 'rtl',
+    direction: language === 'he' ? 'rtl' : 'ltr',
     fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
   };
 
@@ -32,7 +34,7 @@ export default function App() {
     <div style={pageStyle}>
       <div style={containerStyle}>
         <h1 style={{ textAlign: 'center', color: '#2a9d8f', marginTop: 0 }}>
-          חוגגים יום הולדת
+          {language === 'he' ? 'חוגגים יום הולדת' : language === 'en' ? 'Birthday Celebration' : 'Fête d\'anniversaire'}
         </h1>
 
         <ChooseLanguage />

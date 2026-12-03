@@ -1,6 +1,29 @@
+import { useEffect, useState } from 'react';
+import { useI18nContext } from '../context/I18nContext';
+import { translateText } from '../utils/translateText';
+
 export default function BirthDate({ birthDate }) {
+  const { language } = useI18nContext();
+
   const currentYear = new Date().getFullYear();
   const age = currentYear - birthDate.getFullYear();
+
+  const locales = {
+    he: 'he-IL',
+    en: 'en-US',
+    fr: 'fr-FR',
+  };
+
+  const formattedDate = birthDate.toLocaleDateString(locales[language] || 'he-IL');
+  const hebrewMessage = `מזל טוב! אתה בן ${age}. תאריך הלידה שלך הוא: ${formattedDate}`;
+
+  const [translatedMessage, setTranslatedMessage] = useState(hebrewMessage);
+
+  useEffect(() => {
+    translateText(hebrewMessage, language).then((result) => {
+      setTranslatedMessage(result);
+    });
+  }, [language, hebrewMessage]);
 
   const cardStyle = {
     backgroundColor: '#f2fbfb',
@@ -15,7 +38,7 @@ export default function BirthDate({ birthDate }) {
   return (
     <div style={cardStyle}>
       <p style={{ fontSize: '18px', fontWeight: '600', color: '#2a9d8f', margin: 0 }}>
-        מזל טוב! אתה בן {age}. תאריך הלידה שלך הוא: {birthDate.toLocaleDateString('he-IL')}
+        {translatedMessage}
       </p>
     </div>
   );
